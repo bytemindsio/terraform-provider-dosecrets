@@ -1,0 +1,11 @@
+# Build output
+/terraform-provider-dosecrets
+/dist/
+
+# Terraform files created by local testing
+.terraform/
+.terraform.lock.hcl
+*.tfstate
+*.tfstate.*
+*.tfvars
+crash.log
