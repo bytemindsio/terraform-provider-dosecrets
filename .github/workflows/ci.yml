@@ -74,14 +74,16 @@ jobs:
   acceptance:
     name: Acceptance tests
     # Acceptance tests use a real DigitalOcean token. They run only in this
-    # repository, only for main and v* tags (push or manual dispatch), never
-    # on pull requests or other branches. The token is a secret of the
-    # environment "acceptance", whose deployment branches are limited to
-    # main and v* tags.
+    # repository and only for the reviewed main branch (push or manual
+    # dispatch), never on pull requests, other branches or tags: anyone with
+    # write access can push a tag to an unreviewed commit. A release tag
+    # points to a commit that already passed on main. The token is a secret
+    # of the environment "acceptance", whose deployment branches are limited
+    # to main.
     if: >-
       github.event_name != 'pull_request' &&
       github.repository == 'bytemindsio/terraform-provider-dosecrets' &&
-      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+      github.ref == 'refs/heads/main'
     needs: [build-test, lint, secret-scan]
     environment: acceptance
     runs-on: ubuntu-latest

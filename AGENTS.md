@@ -58,9 +58,9 @@ tests `TestAcc...` so CI selects them.
 
 On pull requests: build, unit tests, `go mod tidy -diff`, golangci-lint
 and a gitleaks secret scan of the git history. Acceptance tests run only on
-pushes to `main`, on `v*` tags and on manual dispatch of `main` or a `v*`
-tag, in the GitHub environment `acceptance` with its secret
-`DIGITALOCEAN_TOKEN`. Do not add other secrets or triggers to that job.
+pushes to `main` and on manual dispatch of `main`, in the GitHub
+environment `acceptance` with its secret `DIGITALOCEAN_TOKEN` (never on
+pull requests, other branches or tags). Do not add other secrets or triggers to that job.
 
 ## Conventions
 
