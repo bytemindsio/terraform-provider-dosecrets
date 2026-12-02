@@ -73,11 +73,17 @@ jobs:
 
   acceptance:
     name: Acceptance tests
-    # Acceptance tests use a real DigitalOcean token. They run only on main,
-    # on tags and on manual dispatch in this repository, never on pull
-    # requests (including pull requests from forks).
-    if: github.event_name != 'pull_request' && github.repository == 'bytemindsio/terraform-provider-dosecrets'
+    # Acceptance tests use a real DigitalOcean token. They run only in this
+    # repository, only for main and v* tags (push or manual dispatch), never
+    # on pull requests or other branches. The token is a secret of the
+    # environment "acceptance", whose deployment branches are limited to
+    # main and v* tags.
+    if: >-
+      github.event_name != 'pull_request' &&
+      github.repository == 'bytemindsio/terraform-provider-dosecrets' &&
+      (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
     needs: [build-test, lint, secret-scan]
+    environment: acceptance
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:
