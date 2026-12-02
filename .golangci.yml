@@ -1,0 +1,22 @@
+version: "2"
+
+linters:
+  # The "standard" set (errcheck, govet, ineffassign, staticcheck, unused)
+  # plus a few checks that matter for a provider handling secrets.
+  default: standard
+  enable:
+    - bodyclose
+    - errorlint
+    - gosec
+    - misspell
+    - revive
+    - unconvert
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/bytemindsio/terraform-provider-dosecrets
